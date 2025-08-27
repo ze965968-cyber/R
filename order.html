@@ -1,0 +1,84 @@
+    <!-- Order Form Embed -->
+    <section id="order">
+      <div class="container">
+        <div class="form-wrap">
+          <header class="container" style="padding:18px 16px 0">
+            <h3 class="title" style="font-size:26px;margin:0 0 6px">線上訂購表單</h3>
+            <p class="muted" style="margin:0 0 12px">填完這張表，月亮就自動排隊到你家門口報到（物流會幫忙啦）。</p>
+          </header>
+          <!-- ⬇⬇⬇ 將下面的 src 換成你的 Google 表單「內嵌網址」 ⬇⬇⬇ -->
+          <iframe class="form-iframe" src="<iframe src="https://docs.google.com/forms/d/e/1FAIpQLSdasJ_ZSqZ4uG5Uvqkydre72GXEJNzSmZ26QKti4THhZtehCw/viewform?usp=sharing&ouid=112466555514660641527" width="640" height="1145" frameborder="0" marginheight="0" marginwidth="0">載入中…</iframe>" title="中秋節訂購 Google 表單"></iframe>
+          <div class="form-note">若表單無法顯示，請<a href="https://docs.google.com/forms" target="_blank" rel="noopener">點此開啟表單頁面</a>。</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between">
+      <small>© <span id="year"></span> 月圓好禮．All rights reserved.</small>
+      <div style="display:flex;gap:12px">
+        <a class="muted" href="#about">關於我們</a>
+        <a class="muted" href="#features">熱銷款</a>
+        <a class="muted" href="#order">訂購表單</a>
+      </div>
+    </div>
+  </footer>
+
+  <button class="cta" style="position:fixed;right:16px;bottom:16px" onclick="document.getElementById('order').scrollIntoView({behavior:'smooth'})">🌝 立即訂購</button>
+
+  <script>
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Simple Carousel
+    const carousel = document.getElementById('carousel');
+    const slides = carousel.querySelector('.slides');
+    const slideEls = carousel.querySelectorAll('.slide');
+    const dotsWrap = document.getElementById('dots');
+    let index = 0; let timer;
+
+    function renderDots(){
+      dotsWrap.innerHTML = '';
+      slideEls.forEach((_, i)=>{
+        const b = document.createElement('button');
+        b.className = 'dot' + (i===index? ' active':'');
+        b.setAttribute('aria-label','跳到第 '+(i+1)+' 張');
+        b.onclick = ()=> go(i);
+        dotsWrap.appendChild(b);
+      });
+    }
+
+    function go(i){
+      index = (i + slideEls.length) % slideEls.length;
+      slides.style.transform = `translateX(${-index*100}%)`;
+      renderDots();
+      restart();
+    }
+    function nextSlide(){ go(index+1); }
+    function prevSlide(){ go(index-1); }
+
+    function autoplay(){ timer = setInterval(()=> go(index+1), 4000); }
+    function stop(){ clearInterval(timer); }
+    function restart(){ stop(); autoplay(); }
+
+    // Pause on hover (desktop)
+    carousel.addEventListener('mouseenter', stop);
+    carousel.addEventListener('mouseleave', autoplay);
+
+    // Init
+    renderDots();
+    autoplay();
+
+    // Smooth anchor (iOS Safari fix)
+    if ('scrollBehavior' in document.documentElement.style === false){
+      document.querySelectorAll('a[href^="#"]').forEach(a=>{
+        a.addEventListener('click', e=>{
+          e.preventDefault();
+          location.hash = a.getAttribute('href');
+        });
+      });
+    }
+  </script>
+</body>
+</html>

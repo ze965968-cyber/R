@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>中秋節禮品訂購 | 月圓好禮</title>
+  <meta name="description" content="中秋節禮盒、蛋黃酥、月餅線上訂購。支援行動裝置，一鍵填寫 Google 表單。" />
+  <meta property="og:title" content="中秋節禮品訂購 | 月圓好禮" />
+  <meta property="og:description" content="中秋節禮盒、蛋黃酥、月餅線上訂購。支援行動裝置，一鍵填寫 Google 表單。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1600850056064-c9d783c10a7a?q=80&w=1200&auto=format&fit=crop" />
+  <link rel="icon" href="https://fav.farm/🟡" />
+  <style>
+    :root{
+      --bg:#fffaf3; /* 米色月光 */
+      --card:#ffffff;
+      --ink:#2b2b2b;
+      --muted:#6b6b6b;
+      --brand:#d97706; /* 琥珀 */
+      --brand-2:#b45309;
+      --ring: rgba(217,119,6,.35);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;font-family: system-ui, -apple-system, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;color:var(--ink);background:var(--bg)}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    .container{max-width:1100px;margin:0 auto;padding:0 16px}
+
+    /* Header */
+    header{position:sticky;top:0;z-index:30;background:rgba(255,250,243,.8);backdrop-filter:saturate(140%) blur(8px);border-bottom:1px solid #f0e6d8}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:10px 0}
+    .brand{display:flex;gap:10px;align-items:center}
+    .brand .logo{width:36px;height:36px;border-radius:999px;background: radial-gradient(circle at 35% 35%, #ffd166, #f4b400 60%, #d97706 100%);box-shadow:0 4px 18px rgba(217,119,6,.35)}
+    .brand h1{font-size:18px;margin:0;font-weight:800}
+    .cta{display:inline-flex;align-items:center;gap:8px;background:var(--brand);color:white;border:none;padding:10px 14px;border-radius:999px;font-weight:700;cursor:pointer;box-shadow:0 6px 20px var(--ring);transition:.2s}
+    .cta:hover{transform:translateY(-1px);background:var(--brand-2)}
+
+    /* Hero */
+    .hero{position:relative}
+    .hero-inner{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center;padding:42px 0}
+    .hero h2{font-size:40px;line-height:1.1;margin:0 0 12px;font-weight:900}
+    .hero p{margin:0 0 16px;color:var(--muted)}
+    .badges{display:flex;gap:10px;flex-wrap:wrap}
+    .badge{background: #fff;padding:6px 10px;border-radius:999px;border:1px solid #f0e6d8;font-size:12px}
+    .hero-card{background: var(--card);border-radius:20px;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.06);border:1px solid #f1e8db}
+    .hero-card img{aspect-ratio: 16/10;object-fit:cover}
+
+    /* Carousel */
+    .carousel{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.06);border:1px solid #f1e8db}
+    .slides{display:flex;transition:transform .5s ease}
+    .slide{min-width:100%;height:360px;position:relative}
+    .slide img{width:100%;height:100%;object-fit:cover}
+    .caption{position:absolute;left:16px;bottom:16px;background: rgba(0,0,0,.45);color:#fff;padding:8px 12px;border-radius:12px;font-size:14px}
+    .dots{position:absolute;left:0;right:0;bottom:10px;display:flex;gap:8px;justify-content:center}
+    .dot{width:10px;height:10px;border-radius:999px;background:#ffffff99;border:1px solid #ffffff77;cursor:pointer}
+    .dot.active{background:#ffffff}
+    .ctrl{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.85);border:1px solid #eee;width:42px;height:42px;border-radius:999px;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.1)}
+    .ctrl:hover{background:white}
+    .ctrl.prev{left:10px}
+    .ctrl.next{right:10px}
+
+    /* Sections */
+    section{padding:48px 0}
+    .grid{display:grid;gap:20px}
+    .grid-3{grid-template-columns:repeat(3,1fr)}
+    .card{background:var(--card);border:1px solid #f1e8db;border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.05)}
+    .card .body{padding:16px}
+    .kicker{font-size:12px;letter-spacing:.12em;color:var(--brand-2);text-transform:uppercase;font-weight:800}
+    .title{font-size:20px;margin:6px 0 8px}
+    .muted{color:var(--muted)}
+
+    /* Feature list */
+    .features{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .feature{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px dashed #f0e6d8;border-radius:16px;padding:12px}
+
+    /* Form embed */
+    .form-wrap{background:var(--card);border:1px solid #f1e8db;border-radius:18px;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.06)}
+    .form-wrap header{position:static;background:transparent;border:0}
+    .form-iframe{width:100%;height:850px;border:0}
+    .form-note{font-size:12px;color:var(--muted);text-align:center;padding:8px}
+
+    /* Footer */
+    footer{padding:32px 0;border-top:1px solid #f0e6d8;color:#7a6b57;background: linear-gradient(180deg, rgba(255,250,243,0), rgba(255,247,237,.8))}
+
+    /* Responsive */
+    @media (max-width: 900px){
+      .hero-inner{grid-template-columns:1fr}
+      .slide{height:260px}
+      .grid-3{grid-template-columns:1fr}
+      .features{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <h1>月圓好禮</h1>
+      </div>
+      <nav>
+        <a href="#features" class="muted" style="margin-right:14px">熱銷款</a>
+        <a href="#about" class="muted" style="margin-right:14px">職人堅持</a>
+        <a href="#order" class="muted" style="margin-right:14px">訂購表單</a>
+        <button class="cta" onclick="document.getElementById('order').scrollIntoView({behavior:'smooth'})">立即訂購</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <div>
+          <div class="badges">
+            <span class="badge">2025 限定口味</span>
+            <span class="badge">手作減糖</span>
+            <span class="badge">台灣在地食材</span>
+          </div>
+          <h2>團圓有禮，<br/>月餅更要「講究」。</h2>
+          <p class="muted">酥鬆不膩、甜度剛好，吃一口就想<a href="#order">直接填單</a>。您負責想人情，我負責把月亮包起來。</p>
+          <div class="features" style="margin-top:12px">
+            <div class="feature"><span>🌕</span><div><strong>黃金流心蛋黃</strong><div class="muted">選用鹹蛋黃低溫烘焙，濕潤不乾口。</div></div></div>
+            <div class="feature"><span>🍵</span><div><strong>減糖綠豆沙</strong><div class="muted">甜度-30%，長輩小孩都說剛剛好。</div></div></div>
+          </div>
+        </div>
+        <div class="hero-card">
+          <!-- Carousel -->
+          <div class="carousel" id="carousel">
+            <div class="slides">
+              <div class="slide"><img src="https://images.unsplash.com/photo-1535747790212-30c585ab4869?q=80&w=1600&auto=format&fit=crop" alt="多款中秋月餅禮盒擺拍"><div class="caption">經典綜合禮盒</div></div>
+              <div class="slide"><img src="https://images.unsplash.com/photo-1605066549390-9f1ecce4d39f?q=80&w=1600&auto=format&fit=crop" alt="蛋黃酥切面特寫"><div class="caption">黃金比例蛋黃酥</div></div>
+              <div class="slide"><img src="https://images.unsplash.com/photo-1600850056064-c9d783c10a7a?q=80&w=1600&auto=format&fit=crop" alt="中秋賞月意境與茶點"><div class="caption">伴月小聚最對味</div></div>
+            </div>
+            <button class="ctrl prev" aria-label="上一張" onclick="prevSlide()">⟨</button>
+            <button class="ctrl next" aria-label="下一張" onclick="nextSlide()">⟩</button>
+            <div class="dots" id="dots"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features grid -->
+    <section id="features">
+      <div class="container">
+        <div class="grid grid-3">
+          <article class="card">
+            <img src="https://images.unsplash.com/photo-1600728619282-8ca5d7049b5f?q=80&w=1600&auto=format&fit=crop" alt="雙層禮盒打開示意"/>
+            <div class="body">
+              <div class="kicker">熱銷 No.1</div>
+              <h3 class="title">八入經典綜合禮盒</h3>
+              <p class="muted">奶黃、綠豆、棗泥一次滿足，送禮不踩雷。<br>建議售價：NT$ 680</p>
+            </div>
+          </article>
+          <article class="card">
+            <img src="https://images.unsplash.com/photo-1508737804141-09f2a620a2dc?q=80&w=1600&auto=format&fit=crop" alt="蛋黃酥禮盒近照"/>
+            <div class="body">
+              <div class="kicker">辦公室熱推</div>
+              <h3 class="title">十入蛋黃酥禮盒</h3>
+              <p class="muted">酥皮 27 層，咬下去會掉渣（但值得）。<br>建議售價：NT$ 750</p>
+            </div>
+          </article>
+          <article class="card">
+            <img src="https://images.unsplash.com/photo-1514516507200-28d71f05f1f2?q=80&w=1600&auto=format&fit=crop" alt="茶點禮盒搭配茶具"/>
+            <div class="body">
+              <div class="kicker">人氣嚐鮮</div>
+              <h3 class="title">迷你小月餅組</h3>
+              <p class="muted">一口一顆，不跟卡路里計較的快樂。<br>建議售價：NT$ 420</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- About / Story -->
+    <section id="about">
+      <div class="container grid" style="grid-template-columns: .9fr 1.1fr; align-items:center">
+        <div>
+          <img class="card" src="https://images.unsplash.com/photo-1504754524776-8f4f37790ca0?q=80&w=1600&auto=format&fit=crop" alt="烘焙師正在出爐月餅"/>
+        </div>
+        <div>
+          <div class="kicker">Our Craft</div>
+          <h3 class="title" style="font-size:26px">職人手作，從一顆蛋黃開始</h3>
+          <p class="muted">每日小量出爐，外酥內軟不死甜；我們相信，團圓的味道應該簡單又剛好。從挑豆、炒餡、醒麵到烘烤，步步講究，為的就是讓你在中秋夜說出那句：「欸這家好吃！」</p>
+          <ul class="muted" style="line-height:1.9">
+            <li>下單後 3–5 天內出貨（依量調整）</li>
+            <li>常溫 5 日，冷藏 10 日；最佳賞味 3 日內</li>
+            <li>可客製企業/團購貼紙，歡迎洽詢</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+
